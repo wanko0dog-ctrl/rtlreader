@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使用指南 - Shosai Reader</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.7; max-width: 840px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2328; }
+    h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
+    nav { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #d0d7de; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f6f8fa; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 0.8rem 1rem; overflow-x: auto; }
+    code { background: #f6f8fa; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    img { max-width: 100%; height: auto; border: 1px solid #d0d7de; border-radius: 6px; background: #fff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./guide-ja.html">日本語</a>
+    <a href="./guide-en.html">English</a>
+    <strong>简体中文</strong>
+    <a href="./feedback.html">Feedback</a>
+    <a href="./privacy.html">Privacy Policy</a>
+  </nav>
+
+  <h1>Shosai Reader 使用指南</h1>
+  <p>一款专为<strong>右开本双页对开阅读</strong>（右侧为第 1 页、左侧为第 2 页）打造的 PDF、ZIP/CBZ 与图片文件夹阅读器，适合阅读扫描书籍与漫画。</p>
+
+  <h2>主要功能</h2>
+  <table>
+    <thead><tr><th>功能</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><strong>右开本双页对开</strong></td><td>右侧为较前页、左侧为较后页的对开显示。可一键切换左开本或单页模式</td></tr>
+      <tr><td><strong>封面单独显示</strong></td><td>第 1 页单独显示，从第 2 页起开始双页对开</td></tr>
+      <tr><td><strong>3D 阅读界面</strong></td><td>将书籍置于木质书架或书桌上的立体阅读体验。支持纸张弯曲与翻页、10 种灯光、随时间联动光影、光束与微尘、动态视频背景、翻页纸声与书签带</td></tr>
+      <tr><td><strong>护眼与纸张质感</strong></td><td>除暖色滤镜与亮度调节外，还可在页面上叠加纸张纹理（和纸、文库纸等）以减轻屏幕刺眼感</td></tr>
+      <tr><td><strong>书架与本地保存</strong></td><td>添加电脑或 NAS 中的文件夹，以系列为单位展示 PDF、ZIP、CBZ 和图片文件夹的封面、册数与阅读进度。NAS 中的单文件书籍可保存到本地离线阅读</td></tr>
+      <tr><td><strong>阅读记录与跨设备同步</strong></td><td>自动保存每本书的最后阅读页码。通过 NAS 上的 <code>rtlreader-sync.json</code> 在多设备间无缝续读</td></tr>
+      <tr><td><strong>进度条与预览</strong></td><td>鼠标移至屏幕底部即可显示进度条，悬停可预览对开页，点击或拖动即可快速跳转</td></tr>
+      <tr><td><strong>多语言与主题</strong></td><td>支持日语、英语、简体中文，以及 Dusk / Sepia / Light 主题</td></tr>
+    </tbody>
+  </table>
+
+  <h2>运行环境与推荐配置（Windows 版）</h2>
+  <ul>
+    <li><strong>操作系统</strong>：Windows 10 / 11（64 位）</li>
+    <li><strong>普通（2D）阅读</strong>：一般 Windows 电脑均可流畅运行</li>
+    <li><strong>3D 阅读界面（推荐配置）</strong>：
+      <ul>
+        <li><strong>推荐使用支持 DirectX 11（功能级别 11_0 及以上）的独立显卡（NVIDIA / AMD 等）</strong></li>
+        <li>画质“自动（auto）”会在启动时根据显卡专用显存（VRAM）自动选择画质档位（4 GiB 以上：最高 / 2 GiB 以上：高 / 不足 2 GiB：中 / 软件渲染：低；使用电池供电时自动降低 1 档）</li>
+        <li><strong>部分老旧集成显卡电脑可能无法运行 3D 渲染。</strong> 若 3D 初始化失败，应用会自动回退至 2D 模式，不影响继续阅读</li>
+        <li>如感觉运行卡顿，可在设置（3D 分类）或灯光面板中<strong>调低“3D 画质”</strong>、<strong>关闭“影院背景（视频）”或“光束与微尘效果”</strong>，或<strong>关闭“3D 显示”</strong></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>推荐的书架文件夹结构</h2>
+  <p>书架功能（<code>Ctrl+Shift+L</code>，或工具栏中的“书架”）同时支持<strong>普通文件夹（PDF / ZIP / CBZ）</strong>与<strong>图片文件夹（JPG / PNG / WebP / BMP）</strong>。</p>
+  <p><img src="./images/folder-structure.svg" alt="推荐的书架文件夹结构"></p>
+
+  <h3>添加方式与拖放操作</h3>
+  <ul>
+    <li><strong>通过按钮添加</strong>：点击书架右上角的 <strong>「＋ 添加 ▾」</strong>，选择“添加文件夹（PDF / ZIP / CBZ）”或“添加图片文件夹”。</li>
+    <li><strong>拖放至书架（添加到书架）</strong>：将文件夹拖放到书架界面，应用会自动识别内容并添加到书架（若拖放的是 PDF / ZIP / CBZ 文件，则会直接打开阅读）。</li>
+    <li><strong>不添加直接打开</strong>：将文件或单个图片文件夹拖放到书架顶部栏的虚线框 <strong>「⇩ 直接打开」</strong>，即可在不加入书架的情况下立即开始阅读。</li>
+  </ul>
+
+  <h3>整理书架的小技巧</h3>
+  <ul>
+    <li>按 <strong>1 部作品 1 个文件夹</strong> 分类存放，书架即可按系列整齐展示封面卡片，并充分发挥进度统计（未读／阅读中 ◯%／已读完）及“末页跳转下一卷”提示功能。</li>
+    <li>卷号建议使用 <strong><code>01</code>, <code>02</code>, ..., <code>10</code></strong> 这样补零命名，可防止排序错乱。</li>
+    <li><strong>离线保存（保存到设备）</strong>：对于 NAS 上的 PDF / ZIP / CBZ，可在系列界面点击“⇣ 保存”将副本保存到本地（会自动保留至少 1 GB 可用空间；图片文件夹不支持保存到设备）。</li>
+  </ul>
+
+  <h2>阅读记录与数据保存位置</h2>
+  <p>应用保存的所有数据均存放在本机。<strong>绝不会向 NAS 写入任何缓存或配置文件</strong>（仅在开启同步时会写入 <code>.rtlreader-sync\设备ID.json</code>）。</p>
+  <p>可通过菜单 <strong>「≡ → 打开设置文件夹」</strong> 直接打开配置目录。在 Microsoft Store（MSIX）版本中，数据保存在应用专用虚拟目录内，因此通过应用菜单打开最为稳妥。</p>
+
+  <h2>多设备同步（NAS 同步）</h2>
+  <p>在多设备间阅读 NAS 中的同一本书（PDF / ZIP / CBZ）时，只需在书籍所在文件夹（或上级文件夹）中放入一个包含以下内容的 <code>rtlreader-sync.json</code> 文件即可启用同步：</p>
+  <pre><code>{"version": 1, "sync": true}</code></pre>
+  <ul>
+    <li><strong>安全防冲突</strong>：每台设备仅在退出时将自己的进度写入 <code>.rtlreader-sync\设备ID.json</code>，不会覆盖其他设备的文件。</li>
+    <li><strong>流畅体验</strong>：打开书籍时会立即显示页面，并在后台检查 NAS 同步记录。</li>
+    <li><strong>离线容错</strong>：即使无法连接 NAS，应用也不会卡死或崩溃，可继续使用本地记录流畅阅读。</li>
+  </ul>
+
+  <h2>重置设置、缓存与阅读记录</h2>
+  <ol>
+    <li><strong>仅将设置恢复为默认值</strong>：打开应用内的设置界面，使用“恢复默认值”功能（或关闭应用后删除 <code>settings.json</code>）。</li>
+    <li><strong>清除封面与显示缓存</strong>：在菜单中执行 <strong>「≡ → 清除缓存」</strong>（不会删除阅读记录和设置）。</li>
+    <li><strong>重置阅读记录</strong>：关闭应用，删除设置文件夹中的 <code>state.json</code> 后重新启动（如启用了 NAS 同步，请一并删除 <code>.rtlreader-sync\</code> 内对应设备的 JSON 文件）。</li>
+    <li><strong>重置书架文件夹列表</strong>：在书架界面移除不需要的文件夹，或关闭应用后删除 <code>places.json</code>。</li>
+  </ol>
+
+  <h2>基本操作（键盘与鼠标）</h2>
+  <h3>快捷键（默认）</h3>
+  <table>
+    <thead><tr><th>按键</th><th>操作</th></tr></thead>
+    <tbody>
+      <tr><td><code>←</code> / <code>→</code></td><td>向左／向右翻页（右开本模式下 <code>←</code> 为下一页）</td></tr>
+      <tr><td><code>Space</code> / <code>Shift+Space</code></td><td>下一页／上一页</td></tr>
+      <tr><td><code>Enter</code> / <code>F11</code></td><td>切换全屏</td></tr>
+      <tr><td><code>Esc</code></td><td>按顺序执行：关闭面板 → 恢复缩放 → 退出全屏</td></tr>
+      <tr><td><code>Ctrl+,</code></td><td>打开设置界面</td></tr>
+      <tr><td><code>Ctrl+Shift+L</code></td><td>打开／关闭书架</td></tr>
+      <tr><td><code>Ctrl+L</code></td><td>系列列表面板</td></tr>
+      <tr><td><code>Ctrl+E</code></td><td>护眼与纸张质感面板</td></tr>
+      <tr><td><code>Ctrl+R</code></td><td>切换右开本／左开本</td></tr>
+      <tr><td><code>Ctrl+2</code></td><td>切换双页对开／单页</td></tr>
+      <tr><td><code>Ctrl+B</code></td><td>开关封面单独显示</td></tr>
+      <tr><td><code>Ctrl+P</code> / <code>Ctrl+Shift+P</code></td><td>开关纸张质感／切换强度（弱→中→强）</td></tr>
+      <tr><td><code>Ctrl++</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code></td><td>放大 / 缩小 / 恢复原始比例</td></tr>
+      <tr><td><code>Ctrl+O</code> / <code>Ctrl+W</code></td><td>打开文件／关闭书籍</td></tr>
+    </tbody>
+  </table>
+
+  <h3>鼠标操作</h3>
+  <table>
+    <thead><tr><th>操作</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>滚轮</td><td>翻页（向下滚动为下一页）；放大状态下为上下滚动</td></tr>
+      <tr><td><code>Ctrl</code> + 滚轮</td><td>以鼠标位置为中心缩放（1 倍～4 倍）</td></tr>
+      <tr><td>点击</td><td>点击画面左半部分向左翻页，右半部分向右翻页</td></tr>
+      <tr><td>拖动</td><td>抓住页面翻页（放大状态下为移动显示位置）</td></tr>
+      <tr><td>右键</td><td>右键菜单（重置缩放、对开、装订方向、封面单独显示、纸张质感）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>常见问题排查</h2>
+  <ul>
+    <li><strong>3D 界面卡顿或无法显示</strong>：请在设置界面的“3D”分类中降低画质，或关闭“影院背景（视频）”“光束与微尘效果”。老旧集成显卡电脑请关闭“3D 显示”以使用 2D 模式。</li>
+    <li><strong>封面或页面显示异常</strong>：请在菜单中执行 <strong>「≡ → 清除缓存」</strong>。</li>
+    <li><strong>发生意外错误</strong>：错误原因会记录在 <code>error.log</code> 中。如问题持续存在，请通过 <a href="./feedback.html">问题反馈页面</a> 联系我们。</li>
+  </ul>
+</body>
+</html>

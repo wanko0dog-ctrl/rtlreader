@@ -3,37 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shosai Reader - PDF Reader for Windows</title>
+  <title>Shosai Reader - PDF / Comic Reader for Windows</title>
   <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.7; max-width: 760px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2328; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.7; max-width: 800px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2328; }
     h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
-    nav { margin-bottom: 1.5rem; }
-    nav a { margin-right: 1rem; }
+    nav { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin: 1rem 0 1.5rem; }
+    .card { display: block; border: 1px solid #d0d7de; border-radius: 8px; padding: 0.9rem 1rem; text-decoration: none; color: inherit; background: #f6f8fa; }
+    .card:hover { border-color: #0969da; background: #eef6ff; }
+    .card strong { display: block; color: #0969da; margin-bottom: 0.25rem; }
     .note { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 0.9rem 1.1rem; }
   </style>
 </head>
 <body>
   <nav>
     <a href="./index.html">Home</a>
+    <a href="./guide-ja.html">使い方（日本語）</a>
+    <a href="./guide-en.html">Guide (English)</a>
+    <a href="./guide-zh.html">使用指南（简体中文）</a>
+    <a href="./feedback.html">Feedback</a>
     <a href="./privacy.html">Privacy Policy</a>
-    <a href="https://github.com/wanko0dog-ctrl/rtlreader/issues">Support (GitHub Issues)</a>
   </nav>
 
   <h1>Shosai Reader</h1>
-  <p>紙の本のように心地よく読める Windows 向け PDF リーダーです。右開き・左開きの両方に対応し、2D 見開き表示と立体的な 3D 読書画面を搭載しています。</p>
-  <p>A Windows PDF reader for books and comics supporting both right-to-left and left-to-right reading, with 2D spread view and an immersive 3D reading mode.</p>
+  <p>紙の本のように心地よく読める Windows 向け PDF / ZIP / CBZ / 画像フォルダ リーダーです。右開き・左開きの見開き表示と立体的な 3D 読書画面を搭載しています。</p>
+  <p>A Windows reader for PDF, ZIP/CBZ, and image folders supporting right-to-left and left-to-right spreads, with an immersive 3D reading mode.</p>
+  <p>专为右开本与左开本双页对开阅读打造的 Windows PDF / ZIP / CBZ / 图片文件夹阅读器，支持沉浸式 3D 阅读界面。</p>
+
+  <h2>使い方ガイド / User Guide / 使用指南</h2>
+  <div class="cards">
+    <a class="card" href="./guide-ja.html">
+      <strong>日本語ガイド</strong>
+      <span>主な機能・推奨フォルダ構造・基本操作・NAS 同期・トラブルシューティング</span>
+    </a>
+    <a class="card" href="./guide-en.html">
+      <strong>English Guide</strong>
+      <span>Features, folder structure, controls, NAS sync &amp; troubleshooting</span>
+    </a>
+    <a class="card" href="./guide-zh.html">
+      <strong>简体中文指南</strong>
+      <span>主要功能、推荐文件夹结构、基本操作、NAS 同步与常见问题排查</span>
+    </a>
+  </div>
 
   <h2>推奨環境 / Recommended Environment</h2>
   <ul>
     <li>Windows 10 バージョン 2004（ビルド 19041）以降 / Windows 11（64-bit）</li>
-    <li>3D 読書画面には専用 GPU を推奨します（古い内蔵 GPU 環境では 3D モードが動作しない場合があります。2D モードは利用できます）。</li>
-    <li>A dedicated GPU is recommended for 3D reading mode (2D mode remains available on older integrated GPUs).</li>
+    <li>3D 読書画面には DirectX 11 対応の専用 GPU を推奨します（古い内蔵 GPU 環境では 3D モードが動作しない場合があります。2D モードは利用できます）。</li>
+    <li>A dedicated DirectX 11 GPU is recommended for 3D reading mode (2D mode remains available on older integrated GPUs).</li>
   </ul>
 
-  <h2>サポート / Support</h2>
+  <h2>フィードバック・サポート / Feedback &amp; Support</h2>
   <div class="note">
-    <p>不具合の報告やご質問は GitHub Issues にて受け付けています。<br>
-    For bug reports and questions, please open an issue on GitHub:</p>
+    <p>不具合の報告、ご要望、ご質問は <a href="./feedback.html">フィードバック・不具合報告ページ</a> または GitHub Issues からお寄せください。<br>
+    For bug reports, feature requests, and questions, see the <a href="./feedback.html">Feedback &amp; Bug Report page</a> or open an issue on GitHub:</p>
     <p><a href="https://github.com/wanko0dog-ctrl/rtlreader/issues">https://github.com/wanko0dog-ctrl/rtlreader/issues</a></p>
   </div>
 

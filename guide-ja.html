@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>使い方ガイド - Shosai Reader</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.7; max-width: 840px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2328; }
+    h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
+    nav { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #d0d7de; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f6f8fa; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 0.8rem 1rem; overflow-x: auto; }
+    code { background: #f6f8fa; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    img { max-width: 100%; height: auto; border: 1px solid #d0d7de; border-radius: 6px; background: #fff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html">Home</a>
+    <strong>日本語</strong>
+    <a href="./guide-en.html">English</a>
+    <a href="./guide-zh.html">简体中文</a>
+    <a href="./feedback.html">Feedback</a>
+    <a href="./privacy.html">Privacy Policy</a>
+  </nav>
+
+  <h1>Shosai Reader 使い方ガイド</h1>
+  <p>スキャンした本（自炊 PDF）や漫画を、<strong>右綴じの見開き（右に 1 ページ目、左に 2 ページ目）</strong>で快適に読むためのリーダーです。</p>
+
+  <h2>主な機能</h2>
+  <table>
+    <thead><tr><th>機能</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>右綴じの見開き</strong></td><td>右に若いページ・左に次のページを並べて見開き表示。左綴じや単ページ表示にもワンタッチで切り替え可能</td></tr>
+      <tr><td><strong>表紙の単独表示</strong></td><td>1 ページ目を単独で表示し、2 ページ目から見開きを開始</td></tr>
+      <tr><td><strong>3D 読書画面</strong></td><td>本を書見台・書斎の机に置いた立体表示。紙のしなり・めくり・ライティング 10 種・時刻連動・光条とダスト・シネマ動画背景・紙のめくり音・しおり紐に対応</td></tr>
+      <tr><td><strong>アイケア &amp; 紙の質感</strong></td><td>暖色フィルターと明るさ調整に加え、ページ画像に紙の粒（和紙・文庫紙など）を重ねて画面のぎらつきを軽減</td></tr>
+      <tr><td><strong>本棚 &amp; 端末保存</strong></td><td>PC 内や NAS のフォルダを登録し、PDF・ZIP・CBZ・画像フォルダをシリーズ単位で表紙・冊数・既読率で一覧表示。NAS の 1 ファイル本は端末にコピーしてオフライン閲覧可能</td></tr>
+      <tr><td><strong>読書記録 &amp; 端末間同期</strong></td><td>本ごとに最後のページを自動保存。NAS 上の <code>rtlreader-sync.json</code> で端末間の続き読みに対応</td></tr>
+      <tr><td><strong>ページバー &amp; プレビュー</strong></td><td>画面下部にマウスを動かすと表示。ホバーで見開きプレビューを確認し、クリックやドラッグで素早くジャンプ</td></tr>
+      <tr><td><strong>多言語 &amp; テーマ</strong></td><td>日本語・英語・簡体字中国語、および Dusk / Sepia / Light テーマに対応</td></tr>
+    </tbody>
+  </table>
+
+  <h2>動作環境・推奨環境（Windows 版）</h2>
+  <ul>
+    <li><strong>OS</strong>: Windows 10 / 11（64-bit）</li>
+    <li><strong>通常（2D）読書</strong>: 一般的な Windows PC で快適に動作します</li>
+    <li><strong>3D 読書画面（推奨環境）</strong>:
+      <ul>
+        <li><strong>DirectX 11（機能レベル 11_0 以上）対応の専用 GPU（NVIDIA / AMD 等）を推奨</strong>します</li>
+        <li>画質「自動（auto）」は起動時に GPU の専用ビデオメモリ（VRAM）を基準に画質段階を自動選択します（4 GiB 以上: 最高 / 2 GiB 以上: 高 / それ未満: 中 / ソフトウェア描画: 低。バッテリー駆動時は 1 段階下げます）</li>
+        <li><strong>内蔵 GPU の古い PC 等では 3D 描画が動作しない場合があります。</strong> 3D 初期化に失敗した場合は自動的に 2D 読書画面へフォールバックして読書を継続できます</li>
+        <li>動作が重い場合は、設定画面（3D カテゴリ）または読書画面のライティングパネルから <strong>「3D 画質」を下げる</strong>、<strong>「シネマ背景（動画）」や「光条とダスト演出」をオフにする</strong>、または <strong>「3D で表示する」をオフ</strong> にしてください</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>本棚を快適に使うための推奨フォルダ構造</h2>
+  <p>本棚機能（<code>Ctrl+Shift+L</code>、またはツールバーの「本棚」）は、<strong>通常フォルダ（PDF / ZIP / CBZ）</strong> と <strong>画像フォルダ（JPG / PNG / WebP / BMP）</strong> の両方に対応しています。</p>
+  <p><img src="./images/folder-structure.svg" alt="本棚の推奨フォルダ構造"></p>
+
+  <h3>追加方法とドラッグ＆ドロップ</h3>
+  <ul>
+    <li><strong>ボタンから登録</strong>: 本棚右上の <strong>「＋ 追加 ▾」</strong> から「フォルダを追加（PDF / ZIP / CBZ）」または「画像フォルダを追加」を選びます。</li>
+    <li><strong>本棚へドラッグ＆ドロップ（登録）</strong>: フォルダを本棚画面へドロップすると、中身を自動判定して本棚に登録します（PDF / ZIP / CBZ ファイルをドロップした場合はそのまま開きます）。</li>
+    <li><strong>登録せずに直接開く</strong>: 本棚上部バーの破線枠 <strong>「⇩ 直接開く」</strong> へファイルまたは単体の画像フォルダをドロップすると、本棚へ登録せずにそのまま読み始められます。</li>
+  </ul>
+
+  <h3>きれいに並べるコツ</h3>
+  <ul>
+    <li><strong>1 作品 1 フォルダ</strong> に分けると、本棚にシリーズごとの表紙カードが並び、進捗（未読／途中◯%／読了）や「最終ページから次の巻へ進む」案内が最も快適に機能します。</li>
+    <li>巻数は <strong><code>01</code>, <code>02</code>, ..., <code>10</code></strong> のようにゼロ埋めしておくと、巻の並び順が崩れません。</li>
+    <li><strong>オフラインで持ち出す（端末保存）</strong>: NAS 上の PDF / ZIP / CBZ は、シリーズ画面の「⇣ 保存」で端末内に写しを作成できます（空き容量 1 GB 以上を残して安全に保存。画像フォルダは端末保存の対象外です）。</li>
+  </ul>
+
+  <h2>読書履歴の保存・データの場所</h2>
+  <p>アプリが保存するデータはすべて端末内に置かれます。<strong>NAS 側にキャッシュや設定ファイルは一切書き込みません</strong>（同期を有効にした場合のみ <code>.rtlreader-sync\端末ID.json</code> を書きます）。</p>
+  <p>設定フォルダはメニューの <strong>「≡ → 設定フォルダを開く」</strong> から直接開けます（Microsoft Store 版では Windows の仕様によりアプリ専用領域へ保存されるため、メニューから開くのが確実です）。</p>
+
+  <h2>端末間の同期（NAS 同期）</h2>
+  <p>NAS 上の同じ本（PDF / ZIP / CBZ）を複数端末で読む場合、本のフォルダ（または親フォルダ）に次の内容の <code>rtlreader-sync.json</code> を 1 つ置くだけで同期が有効になります。</p>
+  <pre><code>{"version": 1, "sync": true}</code></pre>
+  <ul>
+    <li><strong>安全な仕組み</strong>: 各端末は <code>.rtlreader-sync\端末ID.json</code> に自分の読書記録だけを書き込みます（アプリ終了時）。他端末のファイルを上書きしないため競合しません。</li>
+    <li><strong>快適な動作</strong>: 本を開くときは即座に開き、裏側で NAS の同期記録を確認します。別端末の方が先まで読んでいれば自動で移動または通知します。</li>
+    <li><strong>オフライン耐性</strong>: NAS に繋がらないときも固まったり落ちたりすることなく、端末内の記録でそのまま読み続けられます。</li>
+  </ul>
+
+  <h2>設定・キャッシュ・読書履歴のリセット方法</h2>
+  <ol>
+    <li><strong>設定だけを既定値に戻す</strong>: アプリ内の設定画面から「既定値に戻す」を実行します（手動の場合は終了後に <code>settings.json</code> を削除）。</li>
+    <li><strong>表紙や表示のキャッシュを消す</strong>: メニューの <strong>「≡ → キャッシュを削除」</strong> を実行します（読書履歴や設定は消えません）。</li>
+    <li><strong>読書履歴をリセットする</strong>: アプリ終了後に設定フォルダ内の <code>state.json</code> を削除して再起動します（NAS 同期利用時は <code>.rtlreader-sync\</code> 内の該当端末 JSON も削除）。</li>
+    <li><strong>本棚の登録場所をリセットする</strong>: 本棚画面から不要な場所を外すか、アプリ終了後に <code>places.json</code> を削除します。</li>
+  </ol>
+
+  <h2>基本操作（キーボード・マウス）</h2>
+  <h3>キー操作（既定）</h3>
+  <table>
+    <thead><tr><th>キー</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td><code>←</code> / <code>→</code></td><td>画面の左へ／右へ（右綴じでは <code>←</code> が次のページ）</td></tr>
+      <tr><td><code>Space</code> / <code>Shift+Space</code></td><td>次／前のページ</td></tr>
+      <tr><td><code>Enter</code> / <code>F11</code></td><td>全画面の切り替え</td></tr>
+      <tr><td><code>Esc</code></td><td>パネルを閉じる → 拡大を戻す → 全画面を解除 の順</td></tr>
+      <tr><td><code>Ctrl+,</code></td><td>設定画面を開く</td></tr>
+      <tr><td><code>Ctrl+Shift+L</code></td><td>本棚を開く／閉じる</td></tr>
+      <tr><td><code>Ctrl+L</code></td><td>シリーズ一覧パネル</td></tr>
+      <tr><td><code>Ctrl+E</code></td><td>アイケア・紙の質感パネル</td></tr>
+      <tr><td><code>Ctrl+R</code></td><td>右綴じ／左綴じの切り替え</td></tr>
+      <tr><td><code>Ctrl+2</code></td><td>見開き／単ページの切り替え</td></tr>
+      <tr><td><code>Ctrl+B</code></td><td>表紙の単独表示オン/オフ</td></tr>
+      <tr><td><code>Ctrl+P</code> / <code>Ctrl+Shift+P</code></td><td>紙の質感オン/オフ／強さの切り替え（弱→中→強）</td></tr>
+      <tr><td><code>Ctrl++</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code></td><td>拡大 / 縮小 / 等倍に戻す</td></tr>
+      <tr><td><code>Ctrl+O</code> / <code>Ctrl+W</code></td><td>ファイルを開く／閉じる</td></tr>
+    </tbody>
+  </table>
+
+  <h3>マウス操作</h3>
+  <table>
+    <thead><tr><th>操作</th><th>動作</th></tr></thead>
+    <tbody>
+      <tr><td>ホイール</td><td>ページ送り（下へ回すと次ページ）。拡大中は上下スクロール</td></tr>
+      <tr><td><code>Ctrl</code> + ホイール</td><td>マウス位置を中心に拡大・縮小（等倍〜4 倍）</td></tr>
+      <tr><td>クリック</td><td>画面の左半分で左へ、右半分で右へページ送り</td></tr>
+      <tr><td>ドラッグ</td><td>ページをつかんでめくる（拡大中は表示位置の移動）</td></tr>
+      <tr><td>右クリック</td><td>コンテキストメニュー（拡大リセット・見開き・綴じ・表紙単独・紙の質感）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>トラブルシューティング</h2>
+  <ul>
+    <li><strong>3D 画面が重い／表示されない</strong>: 設定画面の「3D」カテゴリで画質を下げるか、「シネマ背景（動画）」「光条とダスト演出」をオフにしてください。古い内蔵 GPU 等では「3D で表示する」をオフにして 2D モードでご利用ください。</li>
+    <li><strong>表紙やページ表示がおかしい</strong>: メニューの「≡ → キャッシュを削除」を実行してください。</li>
+    <li><strong>想定外のエラーが起きた</strong>: <code>error.log</code> に原因が記録されます。解決しない場合は <a href="./feedback.html">フィードバック・不具合報告ページ</a> からお知らせください。</li>
+  </ul>
+</body>
+</html>

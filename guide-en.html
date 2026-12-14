@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Guide - Shosai Reader</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.7; max-width: 840px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2328; }
+    h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
+    nav { margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #d0d7de; padding: 0.5rem 0.7rem; text-align: left; vertical-align: top; }
+    th { background: #f6f8fa; }
+    pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 0.8rem 1rem; overflow-x: auto; }
+    code { background: #f6f8fa; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    img { max-width: 100%; height: auto; border: 1px solid #d0d7de; border-radius: 6px; background: #fff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="./index.html">Home</a>
+    <a href="./guide-ja.html">日本語</a>
+    <strong>English</strong>
+    <a href="./guide-zh.html">简体中文</a>
+    <a href="./feedback.html">Feedback</a>
+    <a href="./privacy.html">Privacy Policy</a>
+  </nav>
+
+  <h1>Shosai Reader User Guide</h1>
+  <p>A PDF, ZIP/CBZ, and image-folder reader designed for comfortable <strong>right-to-left two-page spread reading</strong> (page 1 on the right, page 2 on the left)—ideal for scanned books and manga.</p>
+
+  <h2>Key Features</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Right-to-Left Spread</strong></td><td>Displays two pages side by side with the earlier page on the right. Switch to left-to-right or single-page mode with one click</td></tr>
+      <tr><td><strong>Single Cover Page</strong></td><td>Shows page 1 alone and starts two-page spreads from page 2</td></tr>
+      <tr><td><strong>3D Reading View</strong></td><td>Places your book on a wooden bookstand or study desk in 3D, with curved pages, page-turn physics, 10 lighting presets, time-of-day lighting, sunbeams &amp; dust motes, cinema video backgrounds, paper-turn sounds, and a ribbon bookmark</td></tr>
+      <tr><td><strong>Eye Care &amp; Paper Texture</strong></td><td>Combines warm-color filtering and brightness control with subtle paper grain (washi, paperback, etc.) to reduce screen glare</td></tr>
+      <tr><td><strong>Bookshelf &amp; Offline Save</strong></td><td>Register local or NAS folders to browse PDF, ZIP, CBZ, and image folders as series cards with covers, volume counts, and reading progress. Copy single-file books from NAS to your device for offline reading</td></tr>
+      <tr><td><strong>Reading History &amp; NAS Sync</strong></td><td>Automatically saves the last read page per book. Sync progress across devices via <code>rtlreader-sync.json</code> on your NAS</td></tr>
+      <tr><td><strong>Page Bar &amp; Preview</strong></td><td>Move the mouse to the bottom of the screen to show the page bar. Hover for spread previews, or click and drag to jump quickly</td></tr>
+      <tr><td><strong>Languages &amp; Themes</strong></td><td>Supports Japanese, English, and Simplified Chinese, with Dusk / Sepia / Light themes</td></tr>
+    </tbody>
+  </table>
+
+  <h2>System Requirements (Windows)</h2>
+  <ul>
+    <li><strong>OS</strong>: Windows 10 / 11 (64-bit)</li>
+    <li><strong>Standard (2D) Reading</strong>: Runs smoothly on standard Windows PCs</li>
+    <li><strong>3D Reading View (Recommended)</strong>:
+      <ul>
+        <li><strong>A dedicated GPU (NVIDIA / AMD, etc.) supporting DirectX 11 (Feature Level 11_0 or higher)</strong> is recommended</li>
+        <li>"Auto" quality selects a tier at startup based on dedicated GPU VRAM: 4 GiB+ Ultra / 2 GiB+ High / under 2 GiB Medium / software rendering Low (stepped down one tier on battery power)</li>
+        <li><strong>3D rendering may not work on older PCs with integrated graphics.</strong> If 3D initialization fails, the app automatically falls back to 2D mode so you can keep reading</li>
+        <li>If performance feels heavy, lower <strong>3D Quality</strong>, turn off <strong>Cinema Background (Video)</strong> or <strong>Sunbeams &amp; Dust</strong>, or turn off <strong>Display in 3D</strong></li>
+      </ul>
+    </li>
+  </ul>
+
+  <h2>Recommended Folder Structure for the Bookshelf</h2>
+  <p>The Bookshelf (<code>Ctrl+Shift+L</code>, or the "Bookshelf" toolbar button) supports both <strong>regular folders (PDF / ZIP / CBZ)</strong> and <strong>image folders (JPG / PNG / WebP / BMP)</strong>.</p>
+  <p><img src="./images/folder-structure.svg" alt="Recommended Bookshelf Folder Structure"></p>
+
+  <h3>Adding Books &amp; Drag-and-Drop</h3>
+  <ul>
+    <li><strong>Add via button</strong>: Click <strong>"＋ Add ▾"</strong> in the top-right of the Bookshelf and choose "Add Folder (PDF / ZIP / CBZ)" or "Add Image Folder".</li>
+    <li><strong>Drag &amp; drop onto the Bookshelf (register)</strong>: Drop a folder onto the Bookshelf to auto-detect its contents and register it (dropping a PDF / ZIP / CBZ file opens it directly).</li>
+    <li><strong>Open directly without registering</strong>: Drop a file or a single image folder onto the dashed <strong>"⇩ Open directly"</strong> area in the top bar to start reading without adding it to the Bookshelf.</li>
+  </ul>
+
+  <h3>Tips for a Clean Library</h3>
+  <ul>
+    <li>Putting <strong>one series per folder</strong> gives you cover cards per series, accurate progress (Unread / In progress % / Finished), and smooth "continue to next volume" prompts at the last page.</li>
+    <li>Zero-pad volume numbers such as <strong><code>01</code>, <code>02</code>, ..., <code>10</code></strong> so volumes stay in order.</li>
+    <li><strong>Offline copy (Save to device)</strong>: For PDF / ZIP / CBZ files on a NAS, click "⇣ Save" on the series screen to keep a local copy (leaves at least 1 GB of free space; image folders are not eligible for device save).</li>
+  </ul>
+
+  <h2>Where Your Data Is Stored</h2>
+  <p>All app data is stored locally on your device. <strong>The app never writes caches or settings to your NAS</strong> (except <code>.rtlreader-sync\&lt;device-id&gt;.json</code> when sync is enabled).</p>
+  <p>Open the settings folder directly via <strong>"≡ → Open Settings Folder"</strong> in the app menu. In the Microsoft Store (MSIX) version, Windows stores app data in a private virtualized location, so opening it from the app menu is the most reliable way.</p>
+
+  <h2>Syncing Across Devices (NAS Sync)</h2>
+  <p>When reading the same book (PDF / ZIP / CBZ) on a NAS across devices, place one <code>rtlreader-sync.json</code> file in the book's folder (or a parent folder) with the following content:</p>
+  <pre><code>{"version": 1, "sync": true}</code></pre>
+  <ul>
+    <li><strong>Safe by design</strong>: Each device writes only its own progress to <code>.rtlreader-sync\&lt;device-id&gt;.json</code> on exit, so devices never overwrite each other's files.</li>
+    <li><strong>Fast &amp; smooth</strong>: Books open immediately while NAS sync records are checked in the background.</li>
+    <li><strong>Offline resilient</strong>: If the NAS is unreachable, the app never freezes or crashes—it simply continues using your local history.</li>
+  </ul>
+
+  <h2>Resetting Settings, Cache, or Reading History</h2>
+  <ol>
+    <li><strong>Reset settings to defaults</strong>: Open Settings in the app and use "Reset to defaults" (or close the app and delete <code>settings.json</code>).</li>
+    <li><strong>Clear cover &amp; display cache</strong>: Run <strong>"≡ → Clear Cache"</strong> from the menu (your reading history and settings are preserved).</li>
+    <li><strong>Reset reading history</strong>: Close the app, delete <code>state.json</code> inside the settings folder, and restart (if NAS sync is enabled, also delete your device's JSON in <code>.rtlreader-sync\</code>).</li>
+    <li><strong>Reset registered Bookshelf folders</strong>: Remove unwanted folders from the Bookshelf screen, or close the app and delete <code>places.json</code>.</li>
+  </ol>
+
+  <h2>Basic Controls (Keyboard &amp; Mouse)</h2>
+  <h3>Keyboard Shortcuts (Default)</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><code>←</code> / <code>→</code></td><td>Turn left / right (in right-to-left mode, <code>←</code> goes to the next page)</td></tr>
+      <tr><td><code>Space</code> / <code>Shift+Space</code></td><td>Next / previous page</td></tr>
+      <tr><td><code>Enter</code> / <code>F11</code></td><td>Toggle fullscreen</td></tr>
+      <tr><td><code>Esc</code></td><td>Close panel → reset zoom → exit fullscreen (in order)</td></tr>
+      <tr><td><code>Ctrl+,</code></td><td>Open Settings</td></tr>
+      <tr><td><code>Ctrl+Shift+L</code></td><td>Open / close Bookshelf</td></tr>
+      <tr><td><code>Ctrl+L</code></td><td>Series list panel</td></tr>
+      <tr><td><code>Ctrl+E</code></td><td>Eye Care &amp; Paper Texture panel</td></tr>
+      <tr><td><code>Ctrl+R</code></td><td>Toggle right-to-left / left-to-right</td></tr>
+      <tr><td><code>Ctrl+2</code></td><td>Toggle two-page spread / single page</td></tr>
+      <tr><td><code>Ctrl+B</code></td><td>Toggle single cover page</td></tr>
+      <tr><td><code>Ctrl+P</code> / <code>Ctrl+Shift+P</code></td><td>Toggle paper texture / cycle strength (Low → Medium → High)</td></tr>
+      <tr><td><code>Ctrl++</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code></td><td>Zoom in / Zoom out / Reset zoom</td></tr>
+      <tr><td><code>Ctrl+O</code> / <code>Ctrl+W</code></td><td>Open file / Close book</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Mouse Controls</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td>Wheel</td><td>Turn pages (scroll down for next page); scroll vertically while zoomed</td></tr>
+      <tr><td><code>Ctrl</code> + Wheel</td><td>Zoom in/out around the cursor (1x – 4x)</td></tr>
+      <tr><td>Click</td><td>Click left half to go left, right half to go right</td></tr>
+      <tr><td>Drag</td><td>Grab and turn the page (or pan while zoomed)</td></tr>
+      <tr><td>Right-click</td><td>Context menu (reset zoom, spread, binding direction, cover page, paper texture)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Troubleshooting</h2>
+  <ul>
+    <li><strong>3D view is slow or does not appear</strong>: Lower 3D Quality in Settings ("3D" category), or turn off "Cinema Background (Video)" and "Sunbeams &amp; Dust". On older integrated GPUs, turn off "Display in 3D" to use 2D mode.</li>
+    <li><strong>Covers or pages look corrupted</strong>: Run <strong>"≡ → Clear Cache"</strong> from the menu.</li>
+    <li><strong>An unexpected error occurred</strong>: Details are recorded in <code>error.log</code>. If the issue persists, please report it via the <a href="./feedback.html">Feedback &amp; Bug Report page</a>.</li>
+  </ul>
+</body>
+</html>
